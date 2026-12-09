@@ -7,6 +7,10 @@ on:
       only:
         description: "Reel number to publish now (blank = next one)"
         required: false
+      dry_run:
+        description: "Only test that Instagram accepts the video (do not publish)"
+        required: false
+        default: "false"
 permissions:
   contents: write
 concurrency: instagram-post
@@ -25,6 +29,7 @@ jobs:
           IG_USER_ID: "17841452469086541"
           MEDIA_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}
           ONLY: ${{ github.event.inputs.only }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: python scripts/publish_reel.py
       - name: Save progress
         run: |

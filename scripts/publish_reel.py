@@ -40,6 +40,7 @@ def main():
              video_url=f"{BASE}/reels/{urllib.parse.quote(r['file'])}", caption=r.get("caption", ""))
     for _ in range(40):  # up to ~20 min of video processing
         st = call("GET", c["id"], fields="status_code,status")
+        print("status:", st)
         if st.get("status_code") == "FINISHED":
             break
         if st.get("status_code") in ("ERROR", "EXPIRED"):
@@ -47,6 +48,8 @@ def main():
         time.sleep(30)
     else:
         sys.exit("reel not processed in time")
+    if os.environ.get("DRY_RUN", "").strip().lower() in ("1", "true", "yes"):
+        print("DRY RUN: Instagram processed the video fine; not publishing."); return
     res = call("POST", f"{UID}/media_publish", creation_id=c["id"])
     print("Published media id", res.get("id"))
     with open(LOG, "a") as f:
