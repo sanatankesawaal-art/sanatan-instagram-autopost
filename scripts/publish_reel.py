@@ -37,7 +37,8 @@ def main():
     r = todo[0]
     print(f"Publishing reel #{r['n']}: {r['file']}")
     c = call("POST", f"{UID}/media", media_type="REELS", share_to_feed="true",
-             video_url=f"{BASE}/reels/{urllib.parse.quote(r['file'])}", caption=r.get("caption", ""))
+             video_url=f"{BASE}/reels/{urllib.parse.quote(r['file'])}", caption=r.get("caption", ""),
+             thumb_offset=str(r.get("thumb_offset_ms", 2000)))  # cover = frame at 2s (first frame is black)
     for _ in range(40):  # up to ~20 min of video processing
         st = call("GET", c["id"], fields="status_code,status")
         print("status:", st)
